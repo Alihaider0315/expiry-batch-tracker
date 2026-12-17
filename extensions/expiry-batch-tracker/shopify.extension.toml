@@ -1,0 +1,14 @@
+api_version = "2024-10"
+
+[[extensions]]
+name = "Expiry & Batch Tracker"
+handle = "expiry-batch-tracker"
+type = "theme"
+uid = "expiry-batch-tracker-00000000-0000-4000-8000-000000000012"
+description = "Shows the nearest expiry date for a product on its product page - free, unlimited products, batches and locations."
+
+  [[extensions.targeting]]
+  target = "section"
+
+  [extensions.capabilities]
+  block_templates = ["product"]

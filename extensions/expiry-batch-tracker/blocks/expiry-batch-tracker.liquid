@@ -1,0 +1,57 @@
+{% comment %}
+  Expiry & Batch Tracker - app block for product templates.
+  Shows the nearest expiry date for this product, e.g.
+  "Best before: 1 March 2027".
+
+  Data source: product metafields in the "expiry" namespace
+  (nearest_expiry + label), written by the app admin whenever batches
+  change - and only when the merchant enabled product-page display in
+  the app Settings. This block also has its own on/off switch below:
+  both must be on, otherwise the block renders nothing on the live
+  store. Display only: it does not reserve or allocate stock.
+{% endcomment %}
+
+{% liquid
+  assign nearest_expiry = product.metafields.expiry.nearest_expiry.value
+  assign expiry_label = product.metafields.expiry.label.value | default: block.settings.label | default: 'Best before'
+  assign show = false
+  if block.settings.show_expiry and nearest_expiry != blank
+    assign show = true
+  endif
+%}
+
+{% if show or request.design_mode %}
+  <div
+    class="expiry-batch"
+    style="--expiry-bg: {{ block.settings.background_color | default: '#f6f6f7' }}; --expiry-text: {{ block.settings.text_color | default: '#202223' }}; --expiry-border: {{ block.settings.border_color | default: '#d2d5d8' }}; --expiry-radius: {{ block.settings.corner_radius | default: 8 }}px;"
+    {{ block.shopify_attributes }}
+  >
+    {% if show %}
+      <p class="expiry-batch__line">
+        <span class="expiry-batch__label">{{ expiry_label | escape }}:</span>
+        {{ nearest_expiry | date: block.settings.date_format }}
+      </p>
+    {% elsif request.design_mode %}
+      <p class="expiry-batch__hint">Expiry &amp; Batch Tracker: hidden on the live store until you switch this block on AND enable product-page display in the app Settings (with at least one future-dated batch for this product).</p>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Expiry & Batch Tracker",
+  "target": "section",
+  "stylesheet": "expiry-batch-tracker.css",
+  "settings": [
+    { "type": "checkbox", "id": "show_expiry", "label": "Show nearest expiry date", "default": false, "info": "Also enable product-page display in the app Settings. Both switches must be on." },
+    { "type": "text", "id": "label", "label": "Label (fallback)", "default": "Best before", "info": "Used only when the app has not written a label for this product." },
+    { "type": "text", "id": "date_format", "label": "Date format", "default": "%e %B %Y", "info": "Liquid date format, e.g. %e %B %Y or %Y-%m-%d." },
+    { "type": "header", "content": "Style" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f6f6f7" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#202223" },
+    { "type": "color", "id": "border_color", "label": "Border color", "default": "#d2d5d8" },
+    { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 8 }
+  ],
+  "presets": [{ "name": "Expiry & Batch Tracker" }]
+}
+{% endschema %}

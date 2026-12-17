@@ -1,0 +1,50 @@
+# This file stores configurations for your Shopify app.
+# Link it to your own app with: npx @shopify/cli@latest app config link
+# (requires a free Shopify Partner account - see README.md)
+# client_id linked 2026-12-17: Partner app "Expiry & Batch Tracker" (app ID 461395787777) in org Digitrix.
+client_id = "eb9316f28c7abe5f4d3bc8a248cf4cc5"
+
+name = "Expiry & Batch Tracker"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+# read_products: list product variants so the merchant can attach a
+#   batch/lot to the right variant.
+# write_products: save the nearest expiry date as a product metafield
+#   in the "expiry" namespace, which the optional theme block renders
+#   on the product page.
+# No order or customer scopes: the app never touches orders/customers.
+scopes = "read_products,write_products"
+
+[webhooks]
+api_version = "2026-04"
+
+  # Handled by: app/routes/webhooks.app.uninstalled.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = ["app/uninstalled"]
+
+  # Handled by: app/routes/webhooks.app.scopes_update.tsx
+  [[webhooks.subscriptions]]
+  topics = ["app/scopes_update"]
+  uri = "/webhooks/app/scopes_update"
+
+  # Mandatory compliance topics for public (App Store) apps only.
+  # See: https://shopify.dev/docs/apps/build/privacy-law-compliance
+  # Handled by: app/routes/webhooks.customers.data_request.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/data_request"
+  compliance_topics = ["customers/data_request"]
+
+  # Handled by: app/routes/webhooks.customers.redact.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers.redact"
+  compliance_topics = ["customers/redact"]
+
+  # Handled by: app/routes/webhooks.shop.redact.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/shop/redact"
+  compliance_topics = ["shop/redact"]

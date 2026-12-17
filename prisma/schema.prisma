@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// One stock batch / lot of a product variant, as entered by the
+// merchant. Shopify has no native lot/batch/expiry field, so batches
+// live here; the nearest future expiry per product is mirrored to a
+// product metafield (namespace "expiry", key "nearest_expiry") for
+// the optional theme block. Tracking aid only: batches do not
+// allocate stock at checkout and do not block selling expired stock.
+model Batch {
+  id           String   @id @default(cuid())
+  shop         String
+  productId    String
+  variantId    String
+  productTitle String
+  variantTitle String   @default("")
+  lotNumber    String
+  expiryDate   DateTime
+  quantity     Int      @default(0)
+  locationName String   @default("")
+  note         String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([shop, expiryDate])
+  @@index([shop, productId])
+}
+
+// Per-shop settings: how many days ahead counts as "expiring soon",
+// and whether the nearest expiry may be shown on the product page
+// (the theme block has its own on/off switch too - both must be on).
+model ShopSettings {
+  id                String   @id @default(cuid())
+  shop              String   @unique
+  warnDays          Int      @default(30)
+  showOnProductPage Boolean  @default(false)
+  labelText         String   @default("Best before")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
