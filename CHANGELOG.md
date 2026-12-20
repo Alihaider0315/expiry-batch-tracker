@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-20 - CSV export
+- Batches page "Export CSV" button: downloads every batch in FEFO
+  order (product, variant, lot, expiry date, days until expiry,
+  status, quantity, location, note) for recall tracing, stock
+  audits and backups. Merchant's own records only.
+- npm run build PASS.
+
 ## 2026-12-17 - MVP
 - Expiry & Batch Tracker MVP: batches per variant (lot number, expiry
   date, quantity, optional location/note), FEFO-sorted list with
