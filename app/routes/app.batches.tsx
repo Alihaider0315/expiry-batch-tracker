@@ -240,8 +240,15 @@ export default function BatchesPage() {
             </Card>
             <Card>
               <BlockStack gap="300">
-                <Text as="h2" variant="headingMd">
-                  Your batches (FEFO \u2014 earliest expiry first)
+                <InlineStack align="space-between" blockAlign="center" wrap>
+                  <Text as="h2" variant="headingMd">
+                    Your batches (FEFO \u2014 earliest expiry first)
+                  </Text>
+                  <Button url="/app/batches/export">Export CSV</Button>
+                </InlineStack>
+                <Text as="p" tone="subdued">
+                  Export downloads every batch (FEFO order) as CSV for
+                  recall tracing, stock audits and backups.
                 </Text>
                 <Form method="get">
                   <InlineStack gap="300" blockAlign="end">
