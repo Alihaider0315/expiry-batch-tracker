@@ -20,7 +20,9 @@ free forever.
 
 - **Batches page** - add a batch per lot: product variant, lot/batch
   number, expiry date, quantity, optional location and note. Edit
-  quantities, delete batches, search by product title or lot number.
+  quantities, delete batches, search by product title or lot number,
+  and export every batch as a FEFO-sorted CSV for recall tracing,
+  stock audits and backups.
   The list is always FEFO-sorted with Expired / Expiring soon / OK
   badges.
 - **Home dashboard** - total batches, expiring within your warning
