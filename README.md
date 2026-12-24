@@ -75,4 +75,4 @@ HOSTING.md.
 
 Senior Full Stack Developer & WordPress expert from Karachi — founder of [Digitrix](https://digitrix.net) and [ToolsVato](https://toolsvato.com). 48+ live projects (24 WordPress/Shopify + 24 JavaScript/MERN), 7 free Shopify apps.
 
-Hire me / see the full portfolio: [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/?utm_source=github&utm_medium=referral)
+Hire me / see the full portfolio: [hirealihaider.com](https://hirealihaider.com/?utm_source=github&utm_medium=referral)
